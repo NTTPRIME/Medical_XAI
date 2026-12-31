@@ -1,0 +1,108 @@
+{
+  "model": "swin_tiny_patch4_window7_224",
+  "mode": "crop",
+  "run_tag": "swin_tiny_patch4_window7_224_crop_seed42",
+  "file_tag": "swin_tiny_patch4_window7_224_crop_seed42",
+  "seed": 42,
+  "weight_source": "checkpoint",
+  "xai_method_family": "transformer_gradient_ig",
+  "primary_method": "Input*Grad",
+  "auc_input_mode": "crop",
+  "overlay_input_mode": "crop",
+  "ig_steps": 16,
+  "auc_steps": 8,
+  "baseline_mode": "zeros",
+  "auc_curves_file": "/content/Medical_XAI_ECG/outputs/metrics/xai_auc_curves_swin_tiny_patch4_window7_224_crop_seed42.json",
+  "checkpoint": "/content/Medical_XAI_ECG/outputs/checkpoints/swin_tiny_patch4_window7_224_crop_seed42_best.pth",
+  "ecg15_audit": "source_record_id=18644; header_ref=12-Lead 1 (giu nguyen ID goc)",
+  "ab": [
+    {
+      "sample_id": "ECG_03",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "pred_raw": "HMI",
+      "pred_crop": "NORM",
+      "prob_raw": 0.5543,
+      "prob_crop": 0.9799,
+      "flipped": 1
+    },
+    {
+      "sample_id": "ECG_04",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "pred_raw": "HMI",
+      "pred_crop": "NORM",
+      "prob_raw": 0.8959,
+      "prob_crop": 0.9972,
+      "flipped": 1
+    },
+    {
+      "sample_id": "ECG_07",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "ABH",
+      "pred_raw": "MI",
+      "pred_crop": "ABH",
+      "prob_raw": 0.7989,
+      "prob_crop": 0.9532,
+      "flipped": 1
+    },
+    {
+      "sample_id": "ECG_08",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "header_meta",
+      "true_label": "ABH",
+      "pred_raw": "MI",
+      "pred_crop": "ABH",
+      "prob_raw": 0.9717,
+      "prob_crop": 0.9904,
+      "flipped": 1
+    },
+    {
+      "sample_id": "ECG_11",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "pred_raw": "HMI",
+      "pred_crop": "HMI",
+      "prob_raw": 0.984,
+      "prob_crop": 0.8067,
+      "flipped": 0
+    },
+    {
+      "sample_id": "ECG_12",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "pred_raw": "HMI",
+      "pred_crop": "HMI",
+      "prob_raw": 0.9993,
+      "prob_crop": 0.5536,
+      "flipped": 0
+    },
+    {
+      "sample_id": "ECG_15",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "header_meta",
+      "true_label": "HMI",
+      "pred_raw": "HMI",
+      "pred_crop": "HMI",
+      "prob_raw": 0.9973,
+      "prob_crop": 0.6089,
+      "flipped": 0
+    },
+    {
+      "sample_id": "ECG_16",
+      "quality_group": "noisy_or_ambiguous",
+      "ab_focus": "baseline_drift",
+      "true_label": "HMI",
+      "pred_raw": "HMI",
+      "pred_crop": "ABH",
+      "prob_raw": 0.7195,
+      "prob_crop": 0.985,
+      "flipped": 1
+    }
+  ]
+}

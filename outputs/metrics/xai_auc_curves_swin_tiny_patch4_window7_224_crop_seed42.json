@@ -1,0 +1,618 @@
+{
+  "model": "swin_tiny_patch4_window7_224",
+  "mode": "crop",
+  "run_tag": "swin_tiny_patch4_window7_224_crop_seed42",
+  "file_tag": "swin_tiny_patch4_window7_224_crop_seed42",
+  "seed": 42,
+  "weight_source": "checkpoint",
+  "xai_method_family": "transformer_gradient_ig",
+  "primary_method": "Input*Grad",
+  "auc_input_mode": "crop",
+  "overlay_input_mode": "crop",
+  "ig_steps": 16,
+  "auc_steps": 8,
+  "baseline_mode": "zeros",
+  "checkpoint": "/content/Medical_XAI_ECG/outputs/checkpoints/swin_tiny_patch4_window7_224_crop_seed42_best.pth",
+  "curves": [
+    {
+      "sample_id": "ECG_03",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "target_class": "NORM",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.0513,
+      "full_target_prob": 0.9799,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.3698,
+        "deletion_auc": 0.456,
+        "ins_probs": [
+          0.0513,
+          0.0828,
+          0.075,
+          0.3625,
+          0.1765,
+          0.7396,
+          0.0956,
+          0.9107,
+          0.9799
+        ],
+        "del_probs": [
+          0.9799,
+          0.184,
+          0.1311,
+          0.7328,
+          0.8735,
+          0.096,
+          0.6085,
+          0.506,
+          0.0513
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.2866,
+        "deletion_auc": 0.3595,
+        "ins_probs": [
+          0.0513,
+          0.1275,
+          0.0228,
+          0.0361,
+          0.3671,
+          0.3764,
+          0.8055,
+          0.0417,
+          0.9799
+        ],
+        "del_probs": [
+          0.9799,
+          0.5846,
+          0.6517,
+          0.3131,
+          0.4183,
+          0.0962,
+          0.0651,
+          0.2311,
+          0.0513
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_04",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "target_class": "NORM",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.0513,
+      "full_target_prob": 0.9972,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.5584,
+        "deletion_auc": 0.4096,
+        "ins_probs": [
+          0.0513,
+          0.0414,
+          0.0213,
+          0.0319,
+          0.978,
+          0.8785,
+          0.9933,
+          0.9984,
+          0.9972
+        ],
+        "del_probs": [
+          0.9972,
+          0.6417,
+          0.2471,
+          0.0065,
+          0.8232,
+          0.7729,
+          0.2574,
+          0.0033,
+          0.0513
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.4595,
+        "deletion_auc": 0.2562,
+        "ins_probs": [
+          0.0513,
+          0.002,
+          0.0039,
+          0.0043,
+          0.6694,
+          0.4786,
+          0.9971,
+          0.9965,
+          0.9972
+        ],
+        "del_probs": [
+          0.9972,
+          0.7694,
+          0.1019,
+          0.0062,
+          0.0876,
+          0.4138,
+          0.1411,
+          0.0053,
+          0.0513
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_07",
+      "ab_focus": "baseline_drift",
+      "true_label": "ABH",
+      "target_class": "ABH",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.1558,
+      "full_target_prob": 0.9532,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.8787,
+        "deletion_auc": 0.3499,
+        "ins_probs": [
+          0.1558,
+          0.9325,
+          0.8126,
+          0.9667,
+          0.9445,
+          0.9279,
+          0.9701,
+          0.9205,
+          0.9532
+        ],
+        "del_probs": [
+          0.9532,
+          0.0122,
+          0.3133,
+          0.7574,
+          0.0814,
+          0.1484,
+          0.2186,
+          0.7137,
+          0.1558
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.8767,
+        "deletion_auc": 0.4512,
+        "ins_probs": [
+          0.1558,
+          0.9601,
+          0.7737,
+          0.9707,
+          0.9271,
+          0.9625,
+          0.9445,
+          0.9206,
+          0.9532
+        ],
+        "del_probs": [
+          0.9532,
+          0.5043,
+          0.0031,
+          0.7763,
+          0.5295,
+          0.0445,
+          0.2627,
+          0.9348,
+          0.1558
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_08",
+      "ab_focus": "header_meta",
+      "true_label": "ABH",
+      "target_class": "ABH",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.1558,
+      "full_target_prob": 0.9904,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.931,
+        "deletion_auc": 0.4772,
+        "ins_probs": [
+          0.1558,
+          0.9148,
+          0.9848,
+          0.9958,
+          0.9967,
+          0.9939,
+          0.9961,
+          0.9925,
+          0.9904
+        ],
+        "del_probs": [
+          0.9904,
+          0.9649,
+          0.0124,
+          0.1947,
+          0.0828,
+          0.9793,
+          0.4433,
+          0.5673,
+          0.1558
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.937,
+        "deletion_auc": 0.2921,
+        "ins_probs": [
+          0.1558,
+          0.9669,
+          0.9932,
+          0.9945,
+          0.9956,
+          0.9882,
+          0.9928,
+          0.9917,
+          0.9904
+        ],
+        "del_probs": [
+          0.9904,
+          0.1926,
+          0.2485,
+          0.1746,
+          0.2157,
+          0.0048,
+          0.0879,
+          0.8393,
+          0.1558
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_11",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.7262,
+      "full_target_prob": 0.8067,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.6194,
+        "deletion_auc": 0.3939,
+        "ins_probs": [
+          0.7262,
+          0.5387,
+          0.8469,
+          0.4061,
+          0.1427,
+          0.3447,
+          0.9869,
+          0.9229,
+          0.8067
+        ],
+        "del_probs": [
+          0.8067,
+          0.5621,
+          0.7087,
+          0.2165,
+          0.2499,
+          0.0041,
+          0.3239,
+          0.3198,
+          0.7262
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.4888,
+        "deletion_auc": 0.4875,
+        "ins_probs": [
+          0.7262,
+          0.1829,
+          0.011,
+          0.3007,
+          0.1905,
+          0.6477,
+          0.8363,
+          0.9744,
+          0.8067
+        ],
+        "del_probs": [
+          0.8067,
+          0.2997,
+          0.7282,
+          0.2204,
+          0.1692,
+          0.257,
+          0.6136,
+          0.8451,
+          0.7262
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_12",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.7262,
+      "full_target_prob": 0.5536,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.608,
+        "deletion_auc": 0.5956,
+        "ins_probs": [
+          0.7262,
+          0.0098,
+          0.2287,
+          0.9411,
+          0.921,
+          0.6048,
+          0.8829,
+          0.636,
+          0.5536
+        ],
+        "del_probs": [
+          0.5536,
+          0.386,
+          0.8027,
+          0.971,
+          0.2506,
+          0.4963,
+          0.5726,
+          0.6461,
+          0.7262
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.584,
+        "deletion_auc": 0.2258,
+        "ins_probs": [
+          0.7262,
+          0.1618,
+          0.5196,
+          0.1783,
+          0.9853,
+          0.9648,
+          0.3553,
+          0.8667,
+          0.5536
+        ],
+        "del_probs": [
+          0.5536,
+          0.4396,
+          0.1071,
+          0.2291,
+          0.1032,
+          0.0234,
+          0.0768,
+          0.1876,
+          0.7262
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_15",
+      "ab_focus": "header_meta",
+      "true_label": "HMI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.7262,
+      "full_target_prob": 0.6089,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.4202,
+        "deletion_auc": 0.2548,
+        "ins_probs": [
+          0.7262,
+          0.0566,
+          0.7991,
+          0.0817,
+          0.1734,
+          0.2402,
+          0.7622,
+          0.5808,
+          0.6089
+        ],
+        "del_probs": [
+          0.6089,
+          0.0152,
+          0.2381,
+          0.035,
+          0.103,
+          0.0701,
+          0.2111,
+          0.6988,
+          0.7262
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.4179,
+        "deletion_auc": 0.2712,
+        "ins_probs": [
+          0.7262,
+          0.2751,
+          0.0849,
+          0.3949,
+          0.1375,
+          0.2284,
+          0.7496,
+          0.8055,
+          0.6089
+        ],
+        "del_probs": [
+          0.6089,
+          0.3435,
+          0.0925,
+          0.6725,
+          0.0108,
+          0.0986,
+          0.0871,
+          0.1968,
+          0.7262
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_16",
+      "ab_focus": "baseline_drift",
+      "true_label": "HMI",
+      "target_class": "ABH",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.1558,
+      "full_target_prob": 0.985,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Input*Grad",
+        "insertion_auc": 0.7779,
+        "deletion_auc": 0.288,
+        "ins_probs": [
+          0.1558,
+          0.9231,
+          0.5489,
+          0.7318,
+          0.5247,
+          0.9746,
+          0.9842,
+          0.9652,
+          0.985
+        ],
+        "del_probs": [
+          0.985,
+          0.3224,
+          0.0007,
+          0.3986,
+          0.0186,
+          0.9375,
+          0.007,
+          0.0484,
+          0.1558
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.9245,
+        "deletion_auc": 0.2571,
+        "ins_probs": [
+          0.1558,
+          0.9262,
+          0.9887,
+          0.9584,
+          0.9905,
+          0.9808,
+          0.9942,
+          0.9869,
+          0.985
+        ],
+        "del_probs": [
+          0.985,
+          0.0179,
+          0.058,
+          0.253,
+          0.0011,
+          0.1085,
+          0.8738,
+          0.1739,
+          0.1558
+        ]
+      }
+    }
+  ]
+}

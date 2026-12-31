@@ -1,0 +1,9 @@
+model,mode,seed,weight_source,xai_method_family,primary_method,auc_input_mode,ig_steps,auc_steps,baseline_mode,sample_id,ab_focus,target_class,baseline_target_prob,full_target_prob,primary_insertion_auc,primary_deletion_auc,layercam_insertion_auc,layercam_deletion_auc,ig_insertion_auc,ig_deletion_auc
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_03,baseline_drift,NORM,0.0513,0.9799,0.3698,0.456,,,0.2866,0.3595
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_04,baseline_drift,NORM,0.0513,0.9972,0.5584,0.4096,,,0.4595,0.2562
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_07,baseline_drift,ABH,0.1558,0.9532,0.8787,0.3499,,,0.8767,0.4512
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_08,header_meta,ABH,0.1558,0.9904,0.931,0.4772,,,0.937,0.2921
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_11,baseline_drift,HMI,0.7262,0.8067,0.6194,0.3939,,,0.4888,0.4875
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_12,baseline_drift,HMI,0.7262,0.5536,0.608,0.5956,,,0.584,0.2258
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_15,header_meta,HMI,0.7262,0.6089,0.4202,0.2548,,,0.4179,0.2712
+swin_tiny_patch4_window7_224,crop,42,checkpoint,transformer_gradient_ig,Input*Grad,crop,16,8,zeros,ECG_16,baseline_drift,ABH,0.1558,0.985,0.7779,0.288,,,0.9245,0.2571

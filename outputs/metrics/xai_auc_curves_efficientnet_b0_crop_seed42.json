@@ -1,0 +1,834 @@
+{
+  "model": "efficientnet_b0",
+  "mode": "crop",
+  "run_tag": "efficientnet_b0_crop_seed42",
+  "file_tag": "efficientnet_b0_crop_seed42",
+  "seed": 42,
+  "weight_source": "checkpoint",
+  "xai_method_family": "cnn_conv_cam_ig",
+  "primary_method": "Grad-CAM++",
+  "auc_input_mode": "crop",
+  "overlay_input_mode": "crop",
+  "ig_steps": 16,
+  "auc_steps": 8,
+  "baseline_mode": "zeros",
+  "checkpoint": "/content/Medical_XAI_ECG/outputs/checkpoints/efficientnet_b0_crop_seed42_best.pth",
+  "curves": [
+    {
+      "sample_id": "ECG_03",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "target_class": "NORM",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.0,
+      "full_target_prob": 0.98,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.2872,
+        "deletion_auc": 0.4144,
+        "ins_probs": [
+          0.0,
+          0.3977,
+          0.1126,
+          0.6557,
+          0.1208,
+          0.1111,
+          0.2271,
+          0.1829,
+          0.98
+        ],
+        "del_probs": [
+          0.98,
+          0.1187,
+          0.0443,
+          0.005,
+          0.2003,
+          0.9868,
+          0.5765,
+          0.8938,
+          0.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.162,
+        "deletion_auc": 0.0887,
+        "ins_probs": [
+          0.0,
+          0.3545,
+          0.0136,
+          0.0341,
+          0.2048,
+          0.1337,
+          0.04,
+          0.0257,
+          0.98
+        ],
+        "del_probs": [
+          0.98,
+          0.0073,
+          0.0226,
+          0.0471,
+          0.0244,
+          0.0848,
+          0.0073,
+          0.0262,
+          0.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.3149,
+        "deletion_auc": 0.243,
+        "ins_probs": [
+          0.0,
+          1.0,
+          0.016,
+          0.2754,
+          0.0134,
+          0.3258,
+          0.1387,
+          0.2603,
+          0.98
+        ],
+        "del_probs": [
+          0.98,
+          0.0511,
+          0.0099,
+          0.0156,
+          0.0893,
+          0.8255,
+          0.0198,
+          0.4427,
+          0.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_04",
+      "ab_focus": "baseline_drift",
+      "true_label": "NORM",
+      "target_class": "NORM",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.0,
+      "full_target_prob": 0.9963,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.4343,
+        "deletion_auc": 0.4067,
+        "ins_probs": [
+          0.0,
+          0.922,
+          0.9981,
+          0.5581,
+          0.0771,
+          0.1917,
+          0.2054,
+          0.0236,
+          0.9963
+        ],
+        "del_probs": [
+          0.9963,
+          0.8585,
+          0.0835,
+          0.0861,
+          0.3446,
+          0.3589,
+          0.3871,
+          0.6366,
+          0.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.1017,
+        "deletion_auc": 0.1908,
+        "ins_probs": [
+          0.0,
+          0.0,
+          0.0019,
+          0.1067,
+          0.1851,
+          0.0191,
+          0.0011,
+          0.0014,
+          0.9963
+        ],
+        "del_probs": [
+          0.9963,
+          0.0196,
+          0.07,
+          0.0638,
+          0.2205,
+          0.248,
+          0.3928,
+          0.0136,
+          0.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.2496,
+        "deletion_auc": 0.3429,
+        "ins_probs": [
+          0.0,
+          0.1163,
+          0.4282,
+          0.0386,
+          0.0134,
+          0.2437,
+          0.1674,
+          0.4914,
+          0.9963
+        ],
+        "del_probs": [
+          0.9963,
+          0.0256,
+          0.0414,
+          0.0061,
+          0.0089,
+          0.2916,
+          0.8942,
+          0.9773,
+          0.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_07",
+      "ab_focus": "baseline_drift",
+      "true_label": "ABH",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 1.0,
+      "full_target_prob": 0.6017,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.545,
+        "deletion_auc": 0.516,
+        "ins_probs": [
+          1.0,
+          0.0,
+          0.7683,
+          0.9887,
+          0.952,
+          0.1,
+          0.066,
+          0.6838,
+          0.6017
+        ],
+        "del_probs": [
+          0.6017,
+          0.1888,
+          0.3999,
+          0.8761,
+          0.861,
+          0.0058,
+          0.9954,
+          0.0001,
+          1.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.3934,
+        "deletion_auc": 0.482,
+        "ins_probs": [
+          1.0,
+          0.1599,
+          0.0,
+          0.9868,
+          0.1865,
+          0.2037,
+          0.2864,
+          0.523,
+          0.6017
+        ],
+        "del_probs": [
+          0.6017,
+          0.0253,
+          0.0857,
+          0.5606,
+          0.0451,
+          1.0,
+          1.0,
+          0.3386,
+          1.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.5854,
+        "deletion_auc": 0.4772,
+        "ins_probs": [
+          1.0,
+          0.0,
+          0.4821,
+          0.9252,
+          0.9224,
+          0.6909,
+          0.639,
+          0.2229,
+          0.6017
+        ],
+        "del_probs": [
+          0.6017,
+          0.0893,
+          0.5499,
+          0.3161,
+          0.8592,
+          0.8845,
+          0.2385,
+          0.0791,
+          1.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_08",
+      "ab_focus": "header_meta",
+      "true_label": "ABH",
+      "target_class": "ABH",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 0.0,
+      "full_target_prob": 0.6277,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.194,
+        "deletion_auc": 0.187,
+        "ins_probs": [
+          0.0,
+          0.0001,
+          0.0025,
+          0.0998,
+          0.0887,
+          0.8192,
+          0.2054,
+          0.0225,
+          0.6277
+        ],
+        "del_probs": [
+          0.6277,
+          0.5858,
+          0.179,
+          0.0646,
+          0.3505,
+          0.0003,
+          0.0,
+          0.0017,
+          0.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.3194,
+        "deletion_auc": 0.2087,
+        "ins_probs": [
+          0.0,
+          0.0018,
+          0.2821,
+          0.0265,
+          0.2661,
+          0.7031,
+          0.1792,
+          0.7828,
+          0.6277
+        ],
+        "del_probs": [
+          0.6277,
+          0.0164,
+          0.1898,
+          0.1271,
+          0.2117,
+          0.2977,
+          0.5056,
+          0.0075,
+          0.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.2934,
+        "deletion_auc": 0.2535,
+        "ins_probs": [
+          0.0,
+          0.0201,
+          0.0,
+          0.0006,
+          0.4876,
+          0.3715,
+          0.5654,
+          0.5884,
+          0.6277
+        ],
+        "del_probs": [
+          0.6277,
+          0.0629,
+          0.9646,
+          0.6363,
+          0.0324,
+          0.0003,
+          0.0,
+          0.0176,
+          0.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_11",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 1.0,
+      "full_target_prob": 0.7324,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.3216,
+        "deletion_auc": 0.5762,
+        "ins_probs": [
+          1.0,
+          0.0165,
+          0.0314,
+          0.2424,
+          0.1394,
+          0.0298,
+          0.5881,
+          0.659,
+          0.7324
+        ],
+        "del_probs": [
+          0.7324,
+          0.7528,
+          0.7907,
+          0.6896,
+          0.7739,
+          0.7293,
+          0.0003,
+          0.0067,
+          1.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.476,
+        "deletion_auc": 0.3624,
+        "ins_probs": [
+          1.0,
+          0.0009,
+          0.1319,
+          0.7033,
+          0.8021,
+          0.8237,
+          0.1271,
+          0.3527,
+          0.7324
+        ],
+        "del_probs": [
+          0.7324,
+          0.1963,
+          0.6329,
+          0.5022,
+          0.3052,
+          0.012,
+          0.0394,
+          0.3454,
+          1.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.5961,
+        "deletion_auc": 0.4402,
+        "ins_probs": [
+          1.0,
+          0.4134,
+          0.9995,
+          0.9023,
+          0.6468,
+          0.4093,
+          0.4211,
+          0.1105,
+          0.7324
+        ],
+        "del_probs": [
+          0.7324,
+          0.0914,
+          0.4823,
+          0.0179,
+          0.4585,
+          0.907,
+          0.677,
+          0.0212,
+          1.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_12",
+      "ab_focus": "baseline_drift",
+      "true_label": "MI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 1.0,
+      "full_target_prob": 0.7242,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.5537,
+        "deletion_auc": 0.4691,
+        "ins_probs": [
+          1.0,
+          0.9986,
+          0.5597,
+          0.6565,
+          0.1593,
+          0.1034,
+          0.5598,
+          0.5302,
+          0.7242
+        ],
+        "del_probs": [
+          0.7242,
+          0.3497,
+          0.6021,
+          0.6177,
+          0.7935,
+          0.4246,
+          0.0502,
+          0.0531,
+          1.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.3003,
+        "deletion_auc": 0.5372,
+        "ins_probs": [
+          1.0,
+          0.049,
+          0.0708,
+          0.415,
+          0.2835,
+          0.2243,
+          0.2351,
+          0.263,
+          0.7242
+        ],
+        "del_probs": [
+          0.7242,
+          0.8155,
+          0.8364,
+          0.7396,
+          0.4558,
+          0.2571,
+          0.1522,
+          0.1788,
+          1.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.6541,
+        "deletion_auc": 0.4773,
+        "ins_probs": [
+          1.0,
+          0.3761,
+          0.8007,
+          0.5872,
+          0.6972,
+          0.6491,
+          0.5508,
+          0.7094,
+          0.7242
+        ],
+        "del_probs": [
+          0.7242,
+          0.143,
+          0.1746,
+          0.0451,
+          0.814,
+          0.7339,
+          0.0461,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_15",
+      "ab_focus": "header_meta",
+      "true_label": "HMI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 1.0,
+      "full_target_prob": 0.5553,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.5504,
+        "deletion_auc": 0.6632,
+        "ins_probs": [
+          1.0,
+          0.1678,
+          0.9008,
+          0.9051,
+          0.1088,
+          0.2035,
+          0.6548,
+          0.6847,
+          0.5553
+        ],
+        "del_probs": [
+          0.5553,
+          0.7294,
+          0.8619,
+          0.6732,
+          0.3537,
+          0.7677,
+          0.1423,
+          1.0,
+          1.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.2685,
+        "deletion_auc": 0.4804,
+        "ins_probs": [
+          1.0,
+          0.0842,
+          0.1016,
+          0.1297,
+          0.3177,
+          0.1249,
+          0.5377,
+          0.0748,
+          0.5553
+        ],
+        "del_probs": [
+          0.5553,
+          0.6251,
+          0.3271,
+          0.3974,
+          0.3809,
+          0.2706,
+          0.0882,
+          0.9766,
+          1.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.5318,
+        "deletion_auc": 0.4401,
+        "ins_probs": [
+          1.0,
+          0.0,
+          0.9388,
+          0.1555,
+          0.8033,
+          0.0924,
+          0.6926,
+          0.7939,
+          0.5553
+        ],
+        "del_probs": [
+          0.5553,
+          0.7268,
+          0.794,
+          0.2705,
+          0.1302,
+          0.0085,
+          0.0047,
+          0.8081,
+          1.0
+        ]
+      }
+    },
+    {
+      "sample_id": "ECG_16",
+      "ab_focus": "baseline_drift",
+      "true_label": "HMI",
+      "target_class": "HMI",
+      "auc_input_mode": "crop",
+      "baseline_target_prob": 1.0,
+      "full_target_prob": 0.8478,
+      "step_fractions": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "primary": {
+        "method": "Grad-CAM++",
+        "insertion_auc": 0.4982,
+        "deletion_auc": 0.5169,
+        "ins_probs": [
+          1.0,
+          0.0771,
+          0.9716,
+          0.7042,
+          0.0108,
+          0.0669,
+          0.5371,
+          0.6939,
+          0.8478
+        ],
+        "del_probs": [
+          0.8478,
+          0.1485,
+          0.7811,
+          0.7966,
+          0.5191,
+          0.955,
+          0.0,
+          0.0106,
+          1.0
+        ]
+      },
+      "ig": {
+        "method": "Integrated Gradients",
+        "ig_steps": 16,
+        "insertion_auc": 0.5049,
+        "deletion_auc": 0.2988,
+        "ins_probs": [
+          1.0,
+          0.3754,
+          0.9986,
+          0.0233,
+          0.3384,
+          0.2024,
+          0.4075,
+          0.7693,
+          0.8478
+        ],
+        "del_probs": [
+          0.8478,
+          0.3468,
+          0.5418,
+          0.2804,
+          0.1128,
+          0.0,
+          0.0,
+          0.1846,
+          1.0
+        ]
+      },
+      "layercam": {
+        "method": "LayerCAM",
+        "insertion_auc": 0.3801,
+        "deletion_auc": 0.3559,
+        "ins_probs": [
+          1.0,
+          0.023,
+          0.958,
+          0.1204,
+          0.4849,
+          0.0779,
+          0.1933,
+          0.2592,
+          0.8478
+        ],
+        "del_probs": [
+          0.8478,
+          0.2422,
+          0.054,
+          0.7638,
+          0.533,
+          0.1607,
+          0.1593,
+          0.0101,
+          1.0
+        ]
+      }
+    }
+  ]
+}

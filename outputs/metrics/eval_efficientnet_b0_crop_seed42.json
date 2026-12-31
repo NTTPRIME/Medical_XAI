@@ -1,0 +1,333 @@
+{
+  "model": "efficientnet_b0",
+  "mode": "crop",
+  "run_tag": "efficientnet_b0_crop_seed42",
+  "seed": 42,
+  "checkpoint": "/content/Medical_XAI_ECG/outputs/checkpoints/efficientnet_b0_crop_seed42_best.pth",
+  "crop": true,
+  "top_ratio": 0.12,
+  "bottom_ratio": 0.05,
+  "test_skip_reason": null,
+  "artifacts": {
+    "confusion_matrix_sample_set": "/content/Medical_XAI_ECG/outputs/figures/confusion_matrix_efficientnet_b0_crop_seed42_sample_set.png",
+    "confusion_matrix_test": "/content/Medical_XAI_ECG/outputs/figures/confusion_matrix_efficientnet_b0_crop_seed42_test.png",
+    "probs_sample_set": "/content/Medical_XAI_ECG/outputs/metrics/probs_efficientnet_b0_crop_seed42_sample_set.npz",
+    "probs_test": "/content/Medical_XAI_ECG/outputs/metrics/probs_efficientnet_b0_crop_seed42_test.npz"
+  },
+  "sample_set": {
+    "num_samples": 16,
+    "accuracy": 0.625,
+    "macro_f1": 0.5615079365079365,
+    "precision_macro": 0.54375,
+    "recall_macro": 0.625,
+    "roc_auc_macro_ovr": 0.8645833333333334,
+    "roc_auc_missing_classes": [],
+    "per_class": {
+      "NORM": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "roc_auc_ovr": 1.0
+      },
+      "ABH": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "roc_auc_ovr": 1.0
+      },
+      "MI": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc_ovr": 0.7916666666666667
+      },
+      "HMI": {
+        "precision": 0.375,
+        "recall": 0.75,
+        "f1": 0.5,
+        "roc_auc_ovr": 0.6666666666666666
+      }
+    },
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        1,
+        0,
+        0,
+        3
+      ]
+    ],
+    "predictions": [
+      {
+        "sample_id": "ECG_01",
+        "true": "NORM",
+        "pred": "NORM",
+        "confidence": 0.999904,
+        "probs": {
+          "NORM": 0.999904,
+          "ABH": 6e-06,
+          "MI": 0.0,
+          "HMI": 8.9e-05
+        }
+      },
+      {
+        "sample_id": "ECG_02",
+        "true": "NORM",
+        "pred": "NORM",
+        "confidence": 0.999894,
+        "probs": {
+          "NORM": 0.999894,
+          "ABH": 0.000105,
+          "MI": 0.0,
+          "HMI": 0.0
+        }
+      },
+      {
+        "sample_id": "ECG_03",
+        "true": "NORM",
+        "pred": "NORM",
+        "confidence": 0.980019,
+        "probs": {
+          "NORM": 0.980019,
+          "ABH": 0.001372,
+          "MI": 0.000548,
+          "HMI": 0.01806
+        }
+      },
+      {
+        "sample_id": "ECG_04",
+        "true": "NORM",
+        "pred": "NORM",
+        "confidence": 0.996299,
+        "probs": {
+          "NORM": 0.996299,
+          "ABH": 2e-06,
+          "MI": 0.000279,
+          "HMI": 0.00342
+        }
+      },
+      {
+        "sample_id": "ECG_05",
+        "true": "ABH",
+        "pred": "ABH",
+        "confidence": 0.913697,
+        "probs": {
+          "NORM": 0.041046,
+          "ABH": 0.913697,
+          "MI": 0.001498,
+          "HMI": 0.043759
+        }
+      },
+      {
+        "sample_id": "ECG_06",
+        "true": "ABH",
+        "pred": "ABH",
+        "confidence": 0.997836,
+        "probs": {
+          "NORM": 0.001295,
+          "ABH": 0.997836,
+          "MI": 0.000512,
+          "HMI": 0.000356
+        }
+      },
+      {
+        "sample_id": "ECG_07",
+        "true": "ABH",
+        "pred": "HMI",
+        "confidence": 0.601701,
+        "probs": {
+          "NORM": 0.035799,
+          "ABH": 0.204169,
+          "MI": 0.158331,
+          "HMI": 0.601701
+        }
+      },
+      {
+        "sample_id": "ECG_08",
+        "true": "ABH",
+        "pred": "ABH",
+        "confidence": 0.627669,
+        "probs": {
+          "NORM": 0.006517,
+          "ABH": 0.627669,
+          "MI": 0.076498,
+          "HMI": 0.289316
+        }
+      },
+      {
+        "sample_id": "ECG_09",
+        "true": "MI",
+        "pred": "HMI",
+        "confidence": 0.999129,
+        "probs": {
+          "NORM": 3.6e-05,
+          "ABH": 7.9e-05,
+          "MI": 0.000756,
+          "HMI": 0.999129
+        }
+      },
+      {
+        "sample_id": "ECG_10",
+        "true": "MI",
+        "pred": "HMI",
+        "confidence": 0.955529,
+        "probs": {
+          "NORM": 0.032568,
+          "ABH": 0.002803,
+          "MI": 0.0091,
+          "HMI": 0.955529
+        }
+      },
+      {
+        "sample_id": "ECG_11",
+        "true": "MI",
+        "pred": "HMI",
+        "confidence": 0.732386,
+        "probs": {
+          "NORM": 0.228218,
+          "ABH": 0.000946,
+          "MI": 0.038449,
+          "HMI": 0.732386
+        }
+      },
+      {
+        "sample_id": "ECG_12",
+        "true": "MI",
+        "pred": "HMI",
+        "confidence": 0.72422,
+        "probs": {
+          "NORM": 0.006922,
+          "ABH": 0.000187,
+          "MI": 0.268671,
+          "HMI": 0.72422
+        }
+      },
+      {
+        "sample_id": "ECG_13",
+        "true": "HMI",
+        "pred": "NORM",
+        "confidence": 0.974771,
+        "probs": {
+          "NORM": 0.974771,
+          "ABH": 3e-06,
+          "MI": 1.8e-05,
+          "HMI": 0.025207
+        }
+      },
+      {
+        "sample_id": "ECG_14",
+        "true": "HMI",
+        "pred": "HMI",
+        "confidence": 0.835089,
+        "probs": {
+          "NORM": 0.002104,
+          "ABH": 0.159944,
+          "MI": 0.002863,
+          "HMI": 0.835089
+        }
+      },
+      {
+        "sample_id": "ECG_15",
+        "true": "HMI",
+        "pred": "HMI",
+        "confidence": 0.555313,
+        "probs": {
+          "NORM": 0.335261,
+          "ABH": 0.104352,
+          "MI": 0.005073,
+          "HMI": 0.555313
+        }
+      },
+      {
+        "sample_id": "ECG_16",
+        "true": "HMI",
+        "pred": "HMI",
+        "confidence": 0.847807,
+        "probs": {
+          "NORM": 0.012322,
+          "ABH": 0.135969,
+          "MI": 0.003901,
+          "HMI": 0.847807
+        }
+      }
+    ]
+  },
+  "test": {
+    "num_samples": 1216,
+    "accuracy": 0.8396381578947368,
+    "macro_f1": 0.5699991757313777,
+    "precision_macro": 0.5702922234192063,
+    "recall_macro": 0.5828470899411413,
+    "roc_auc_macro_ovr": 0.9108587314717066,
+    "roc_auc_missing_classes": [],
+    "per_class": {
+      "NORM": {
+        "precision": 0.9386160714285714,
+        "recall": 0.9013933547695605,
+        "f1": 0.9196282121377802,
+        "roc_auc_ovr": 0.929699779199285
+      },
+      "ABH": {
+        "precision": 0.6581196581196581,
+        "recall": 0.7403846153846154,
+        "f1": 0.6968325791855203,
+        "roc_auc_ovr": 0.9522689540675153
+      },
+      "MI": {
+        "precision": 0.16666666666666666,
+        "recall": 0.07142857142857142,
+        "f1": 0.1,
+        "roc_auc_ovr": 0.884062277157119
+      },
+      "HMI": {
+        "precision": 0.5177664974619289,
+        "recall": 0.6181818181818182,
+        "f1": 0.56353591160221,
+        "roc_auc_ovr": 0.877403915462907
+      }
+    },
+    "confusion_matrix": [
+      [
+        841,
+        20,
+        0,
+        72
+      ],
+      [
+        13,
+        77,
+        0,
+        14
+      ],
+      [
+        3,
+        1,
+        1,
+        9
+      ],
+      [
+        39,
+        19,
+        5,
+        102
+      ]
+    ]
+  }
+}

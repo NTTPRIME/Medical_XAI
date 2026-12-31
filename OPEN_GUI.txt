@@ -1,0 +1,24 @@
+# ==============================================================================
+# HƯỚNG DẪN MỞ GIAO DIỆN GUI - DỰ ÁN Medical_XAI_ECG
+# Yêu cầu tiên quyết: Đã cài đặt môi trường theo INSTALL_GUIDE.txt & requirements-lock.txt
+# ==============================================================================
+
+[BƯỚC 1] Mở Windows PowerShell 5.1 tại thư mục gốc dự án:
+# Chú thích: Thay <PATH_TO_PROJECT> bằng đường dẫn thư mục Medical_XAI_ECG (ví dụ: C:\Users\Admin\Downloads\Medical_XAI_ECG)
+cd <PATH_TO_PROJECT>
+
+[BƯỚC 2] Kích hoạt môi trường ảo (.venv) của dự án:
+# Chú thích: "&" là toán tử gọi trong PowerShell; ".\.venv\Scripts\Activate.ps1" bật môi trường .venv
+& ".\.venv\Scripts\Activate.ps1"
+# Chú thích: Dấu hiệu đạt - dấu nhắc hiển thị tiền tố (.venv) PS ...
+# Chú thích: Nếu bị chặn ExecutionPolicy, chạy: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+[BƯỚC 3] Chạy GUI:
+# Chú thích: "-B" ngăn tạo __pycache__; "gui_app.py" là điểm vào giao diện
+python -B gui_app.py
+
+# ==============================================================================
+# KIỂM TRA NHANH CLI (NẾU CẦN XÁC NHẬN TRƯỚC KHI MỞ GUI)
+# ==============================================================================
+# Chú thích: Kiểm tra dữ liệu và forward pass trên GPU (cuda) hoặc CPU
+python -B src/main.py --stage data --model resnet50 --seed 42 --crop

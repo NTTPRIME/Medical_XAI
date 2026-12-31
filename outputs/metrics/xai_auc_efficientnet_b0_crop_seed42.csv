@@ -1,0 +1,9 @@
+model,mode,seed,weight_source,xai_method_family,primary_method,auc_input_mode,ig_steps,auc_steps,baseline_mode,sample_id,ab_focus,target_class,baseline_target_prob,full_target_prob,primary_insertion_auc,primary_deletion_auc,layercam_insertion_auc,layercam_deletion_auc,ig_insertion_auc,ig_deletion_auc
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_03,baseline_drift,NORM,0.0,0.98,0.2872,0.4144,0.3149,0.243,0.162,0.0887
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_04,baseline_drift,NORM,0.0,0.9963,0.4343,0.4067,0.2496,0.3429,0.1017,0.1908
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_07,baseline_drift,HMI,1.0,0.6017,0.545,0.516,0.5854,0.4772,0.3934,0.482
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_08,header_meta,ABH,0.0,0.6277,0.194,0.187,0.2934,0.2535,0.3194,0.2087
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_11,baseline_drift,HMI,1.0,0.7324,0.3216,0.5762,0.5961,0.4402,0.476,0.3624
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_12,baseline_drift,HMI,1.0,0.7242,0.5537,0.4691,0.6541,0.4773,0.3003,0.5372
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_15,header_meta,HMI,1.0,0.5553,0.5504,0.6632,0.5318,0.4401,0.2685,0.4804
+efficientnet_b0,crop,42,checkpoint,cnn_conv_cam_ig,Grad-CAM++,crop,16,8,zeros,ECG_16,baseline_drift,HMI,1.0,0.8478,0.4982,0.5169,0.3801,0.3559,0.5049,0.2988

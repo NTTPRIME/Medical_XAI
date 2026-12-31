@@ -1,0 +1,91 @@
+================================================================================
+HƯỚNG DẪN CÀI ĐẶT & CHẠY DỰ ÁN: Medical_XAI_ECG (WINDOWS - POWERSHELL)
+Hỗ trợ đầy đủ CẢ 2 TRƯỜNG HỢP:
+  - Máy CÓ GPU rời NVIDIA (CUDA 12.8 / 12.6) - dùng để train & chạy nhanh.
+  - Máy CHỈ CÓ CPU (không GPU rời) - dùng để mở GUI, kiểm tra Mốc 1 & đọc kết quả.
+Môi trường chuẩn đã kiểm chứng: Windows 10/11 | Python 3.12 (có sẵn tkinter)
+================================================================================
+
+QUY ƯỚC ĐỌC FILE NÀY:
+- Các dòng bắt đầu bằng dấu # là CHÚ THÍCH (chỉ để đọc hiểu, KHÔNG copy chạy).
+- Các dòng không có dấu # là CÂU LỆNH (copy nguyên dòng dán vào PowerShell).
+
+--------------------------------------------------------------------------------
+BƯỚC 1: Mở PowerShell tại thư mục gốc dự án (nơi chứa gui_app.py và src/)
+--------------------------------------------------------------------------------
+# (Thay đường dẫn dưới đây bằng vị trí thực tế trên máy của bạn)
+cd "C:\Users\Admin\Downloads\Medical_XAI_ECG"
+
+# Kiểm tra Python 3.12
+where.exe python
+python --version
+
+--------------------------------------------------------------------------------
+BƯỚC 2: Tạo và kích hoạt môi trường ảo (.venv)
+--------------------------------------------------------------------------------
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+
+# LƯU Ý: Nếu PowerShell chặn Activate.ps1 (lỗi ExecutionPolicy), chạy dòng dưới
+# rồi chạy lại lệnh Activate.ps1 ở trên:
+# Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+--------------------------------------------------------------------------------
+BƯỚC 3: Kiểm tra GPU và chọn đúng nhánh cài PyTorch + Torchvision
+--------------------------------------------------------------------------------
+# Chạy lệnh này để biết máy có GPU NVIDIA rời hay không:
+# - Nếu hiện bảng thông số (ví dụ RTX 3050...) -> Chọn TRƯỜNG HỢP A (GPU).
+# - Nếu báo không nhận diện được lệnh nvidia-smi -> Chọn TRƯỜNG HỢP B (CPU).
+nvidia-smi
+
+# === TRƯỜNG HỢP A: Máy CÓ GPU rời NVIDIA (CUDA 12.8 - bản đã kiểm chứng) ===
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+
+# (Dự phòng nếu driver NVIDIA cũ hơn, dùng CUDA 12.6):
+# pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu126
+
+# === TRƯỜNG HỢP B: Máy CHỈ CÓ CPU (KHÔNG có GPU rời) ===
+# (Chạy dòng dưới đây thay cho dòng GPU ở trên):
+# pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
+
+--------------------------------------------------------------------------------
+BƯỚC 4: Cài đặt toàn bộ các thư viện còn lại (DÙNG CHUNG cho cả GPU & CPU)
+--------------------------------------------------------------------------------
+# Cách chuẩn (khuyến nghị):
+pip install -r requirements.txt
+
+# Hoặc cài theo danh sách đã khóa cứng phiên bản 42 gói dùng chung:
+# (Đã tách torch/torchvision ở Bước 3 nên cả máy GPU lẫn CPU đều chạy sạch)
+# pip install -r requirements-lock.txt
+
+--------------------------------------------------------------------------------
+BƯỚC 5: Kiểm tra nghiệm thu môi trường (BẮT BUỘC in ra chữ OK)
+--------------------------------------------------------------------------------
+# Máy GPU sẽ in: OK True <Tên GPU>
+# Máy CPU sẽ in: OK False CPU
+python -B -c "import tkinter, torch, timm; print('OK', torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
+
+--------------------------------------------------------------------------------
+BƯỚC 6: Khởi chạy giao diện điều khiển (GUI) hoặc CLI
+--------------------------------------------------------------------------------
+# Cách 1: Mở giao diện GUI (khuyến nghị khi thuyết trình / chấm thi)
+python -B gui_app.py
+
+# Cách 2: Chạy nhanh CLI Mốc 1 (chạy tốt trên CẢ GPU và CPU)
+python -B src/main.py --stage data --model resnet50 --seed 42 --crop
+
+# Cách 3: Huấn luyện & đánh giá đầy đủ 2 CNN + 1 Transformer
+# (Khuyến nghị chạy trên máy GPU; trên CPU sẽ rất chậm, chỉ nên đọc outputs/ có sẵn)
+# python -B src/main.py --stage all --model resnet50 --seed 42 --crop
+# python -B src/main.py --stage all --model densenet121 --seed 42 --crop
+# python -B src/main.py --stage all --model swin_tiny_patch4_window7_224 --seed 42 --crop
+
+--------------------------------------------------------------------------------
+LƯU Ý DUNG LƯỢNG & DỌN DẸP
+--------------------------------------------------------------------------------
+# - Toàn bộ thư viện nằm gọn trong thư mục .venv (gỡ bỏ bằng cách xóa .venv).
+# - Dọn bộ nhớ đệm tải tạm của pip: pip cache purge
+# - Kết quả chạy thử chưa train (untrained_init) được tách riêng tại:
+#   outputs/metrics/smoke_untrained/ và outputs/figures/smoke_untrained/
+================================================================================

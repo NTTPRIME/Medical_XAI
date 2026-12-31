@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+outputs/checkpoints/
+outputs/metrics/probs_*.npz
+.venv/
+*.aux
+*.log
+*.out
+*.toc
